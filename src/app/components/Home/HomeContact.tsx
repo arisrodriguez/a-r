@@ -1,22 +1,47 @@
 "use client";
 import { motion } from "framer-motion";
 import { MdEmail } from "react-icons/md";
+import { FaLinkedin } from "react-icons/fa";
 
 export default function HomeContact() {
-    return (
+  const links = [
+    {
+      href: "mailto:aris.devx@gmail.com",
+      title: "correo",
+      ariaLabel: "correo",
+      label: "Escríbeme",
+      icon: MdEmail,
+      delay: 0.39,
+    },
+    {
+      href: "https://www.linkedin.com/in/aristides-rodriguez-pa/",
+      title: "LinkedIn",
+      ariaLabel: "LinkedIn",
+      label: "LinkedIn",
+      icon: FaLinkedin,
+      delay: 0.45,
+    },
+  ];
+
+  return (
+    <div className="mx-auto mt-12 flex w-fit flex-wrap items-center justify-center gap-3">
+      {links.map(({ href, title, ariaLabel, label, icon: Icon, delay }) => (
         <motion.a
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.39, duration: 0.6, ease: "easeInOut" }}
-            href="mailto:aris.devx@gmail.com"
-            title="correo"
-            aria-label="correo"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-medium text-base w-fit mx-auto flex items-center justify-center gap-2 px-6 py-4 mt-12 rounded-lg border border-neutral-900 text-neutral-900   hover:bg-neutral-800 hover:text-gray-100 dark:border-neutral-100 dark:text-neutral-100 dark:hover:border-neutral-800 transition-colors  duration-300 ease-in-out"
+          key={title}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay, duration: 0.6, ease: "easeInOut" }}
+          href={href}
+          title={title}
+          aria-label={ariaLabel}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group inline-flex items-center justify-center gap-2 rounded-full border border-slate-200/80 bg-white/90 px-6 py-3 text-sm font-semibold uppercase tracking-[0.18em] text-slate-800 shadow-[0_10px_24px_-12px_rgba(15,23,42,0.25)] transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-blue-400 hover:bg-blue-50 hover:text-blue-700 dark:border-slate-700 dark:bg-slate-900/80 dark:text-slate-100 dark:shadow-[0_10px_24px_-12px_rgba(37,99,235,0.35)] dark:hover:border-blue-500 dark:hover:bg-slate-800 dark:hover:text-blue-300"
         >
-            <MdEmail className="text-2xl" />
-            ¡Escríbeme!
+          <Icon className="text-lg transition-transform duration-200 group-hover:scale-105" />
+          {label}
         </motion.a>
-    );
+      ))}
+    </div>
+  );
 }

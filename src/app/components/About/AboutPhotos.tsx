@@ -22,7 +22,7 @@ export default function AboutPhotos() {
                 width={250}
                 height={268}
                 alt="Formal Vibes"
-                className="rounded-xl rotate-[-2deg] shadow-xl transition-transform duration-300 hover:scale-105"
+                className="rounded-xl -rotate-2 shadow-xl transition-transform duration-300 hover:scale-105"
             />
             <Image
                 src="/images/camp-vibes.webp"

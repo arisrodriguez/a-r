@@ -34,9 +34,18 @@ export default function HomeProjects() {
                         transition={{ delay: 0.1 * i, duration: 0.5, ease: "easeOut" }}
                     >
                         <Link href={proyecto.Link}>
-                            <article className="h-full border border-neutral-900 dark:border-neutral-100 rounded-lg p-4 shadow-md transition-all duration-300 ease-in-out cursor-pointer transform hover:-translate-y-2">
-                                <h3 className="text-lg font-semibold text-neutral-900 dark:text-gray-100">{proyecto.title}</h3>
-                                <p className="text-sm text-gray-500 dark:text-neutral-400 mt-2">{proyecto.desc}</p>
+                            <article className="group h-full rounded-2xl border border-neutral-200/80 bg-white/80 p-5 shadow-sm backdrop-blur-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:border-blue-300 hover:shadow-lg dark:border-neutral-800 dark:bg-neutral-900/70 dark:hover:border-blue-700">
+                                <div className="flex items-center justify-between">
+                                    <h3 className="text-lg font-semibold text-neutral-900 transition-colors duration-300 group-hover:text-blue-700 dark:text-gray-100 dark:group-hover:text-blue-300">
+                                        {proyecto.title}
+                                    </h3>
+                                    <span className="text-sm text-blue-600 transition-transform duration-300 group-hover:translate-x-1 dark:text-blue-400">
+                                        ↗
+                                    </span>
+                                </div>
+                                <p className="mt-3 text-sm leading-6 text-gray-500 dark:text-neutral-400">
+                                    {proyecto.desc}
+                                </p>
                             </article>
                         </Link>
                     </motion.div>
