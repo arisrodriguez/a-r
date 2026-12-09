@@ -20,7 +20,7 @@ export default function HomeHeader() {
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.13, duration: 0.6, ease: "easeInOut" }}
-        className="font-semibold text-2xl mt-3 bg-gradient-to-r from-sky-500 via-blue-600 to-indigo-600 bg-clip-text text-transparent dark:from-sky-400 dark:via-blue-500 dark:to-indigo-500"
+        className="font-semibold text-2xl mt-3 bg-linear-to-r from-sky-500 via-blue-600 to-indigo-600 bg-clip-text text-transparent dark:from-sky-400 dark:via-blue-500 dark:to-indigo-500"
       >
         A veces construyo cosas.
       </motion.p>
@@ -31,9 +31,10 @@ export default function HomeHeader() {
         transition={{ delay: 0.26, duration: 0.6, ease: "easeInOut" }}
         className="font-normal text-gray-500 dark:text-gray-300 text-base mt-6 max-w-2xl"
       >
-        Soy desarrollador de software en Panamá, especializado en la web con un
-        enfoque centrado en el diseño. Además, practico atletismo y creo videos
-        para Youtube.
+        Desarrollador de software, runner y creador de contenido panameño.
+        Apasionado por construir soluciones digitales, explorar la creatividad a
+        través del diseño web y compartir experiencias que conectan la
+        tecnología, el deporte y el estilo de vida.
       </motion.p>
 
       <motion.div
