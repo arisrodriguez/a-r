@@ -21,6 +21,19 @@ export const viewport: Viewport = {
   initialScale: 1.0,
 };
 
+const themeScript = `
+(function () {
+  try {
+    var savedTheme = localStorage.getItem("theme");
+    var isDark = savedTheme
+      ? savedTheme === "dark"
+      : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    document.documentElement.classList.toggle("dark", isDark);
+    document.documentElement.style.colorScheme = isDark ? "dark" : "light";
+  } catch (e) {}
+})();
+`;
+
 export default function RootLayout({
   children,
 }: {
@@ -28,8 +41,10 @@ export default function RootLayout({
 
 }) {
   return (
-    <html lang="es" className="">
-
+    <html lang="es" className="" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className={`${geistSans.variable} antialiased  bg-white dark:bg-neutral-900 dark:text-gray-100`}>
         <Header />
 

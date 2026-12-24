@@ -1,49 +1,31 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { FiSun, FiMoon } from "react-icons/fi";
 
 export default function Header() {
-  const [isDarkMode, setIsDarkMode] = useState(false);
-
   useEffect(() => {
     const savedTheme = localStorage.getItem("theme");
 
-    if (savedTheme) {
-      const isDark = savedTheme === "dark";
-      // Sync the initial theme from localStorage after mount.
-      // eslint-disable-next-line react-hooks/set-state-in-effect
-      setIsDarkMode(isDark);
-      document.documentElement.classList.toggle("dark", isDark);
-    } else {
-      const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-      const initialTheme = mediaQuery.matches;
-      setIsDarkMode(initialTheme);
-      document.documentElement.classList.toggle("dark", initialTheme);
+    if (savedTheme) return;
 
-      const handleChange = (e: MediaQueryListEvent) => {
-        setIsDarkMode(e.matches);
-        document.documentElement.classList.toggle("dark", e.matches);
-      };
+    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+    const handleChange = (e: MediaQueryListEvent) => {
+      document.documentElement.classList.toggle("dark", e.matches);
+      document.documentElement.style.colorScheme = e.matches ? "dark" : "light";
+    };
 
-      mediaQuery.addEventListener("change", handleChange);
-      return () => mediaQuery.removeEventListener("change", handleChange);
-    }
+    mediaQuery.addEventListener("change", handleChange);
+    return () => mediaQuery.removeEventListener("change", handleChange);
   }, []);
 
   const toggleTheme = () => {
-    const newDarkMode = !isDarkMode;
-    setIsDarkMode(newDarkMode);
-
-    if (newDarkMode) {
-      document.documentElement.classList.add("dark");
-      localStorage.setItem("theme", "dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-      localStorage.setItem("theme", "light");
-    }
+    const newDarkMode = !document.documentElement.classList.contains("dark");
+    document.documentElement.classList.toggle("dark", newDarkMode);
+    document.documentElement.style.colorScheme = newDarkMode ? "dark" : "light";
+    localStorage.setItem("theme", newDarkMode ? "dark" : "light");
   };
 
   const pathname = usePathname();
@@ -59,12 +41,18 @@ export default function Header() {
         {/* Logo solo visible en desktop */}
         <Link href="/" className="hidden md:block">
           <Image
-            src={
-              isDarkMode ? "/images/logo-white.svg" : "/images/logo-black.svg"
-            }
+            src="/images/logo-black.svg"
             alt="Logo a-r"
             width={25}
             height={25}
+            className="block dark:hidden"
+          />
+          <Image
+            src="/images/logo-white.svg"
+            alt="Logo a-r"
+            width={25}
+            height={25}
+            className="hidden dark:block"
           />
         </Link>
 
@@ -94,11 +82,8 @@ export default function Header() {
             onClick={toggleTheme}
             aria-label="Toggle dark mode"
           >
-            {isDarkMode ? (
-              <FiMoon className="text-gray-100" />
-            ) : (
-              <FiSun className="text-gray-900" />
-            )}
+            <FiMoon className="hidden text-gray-100 dark:block" />
+            <FiSun className="block text-gray-900 dark:hidden" />
           </button>
         </div>
       </nav>
