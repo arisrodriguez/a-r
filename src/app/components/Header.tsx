@@ -13,6 +13,8 @@ export default function Header() {
 
     if (savedTheme) {
       const isDark = savedTheme === "dark";
+      // Sync the initial theme from localStorage after mount.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setIsDarkMode(isDark);
       document.documentElement.classList.toggle("dark", isDark);
     } else {
