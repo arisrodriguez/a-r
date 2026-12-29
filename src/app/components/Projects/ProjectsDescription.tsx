@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 import { TechPill, type TechName } from "../ui/tech";
 
 const stack: TechName[] = [
@@ -11,12 +10,7 @@ const stack: TechName[] = [
 
 export default function ProjectsDescription() {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.26, duration: 0.6, ease: "easeInOut" }}
-      className="max-w-[60ch] space-y-6"
-    >
+    <div className="fade-up max-w-[60ch] space-y-6">
       <p className="text-pretty text-base leading-7 font-normal text-neutral-600 dark:text-neutral-300">
         Una selección de proyectos donde combino diseño y código para resolver
         problemas reales.
@@ -38,6 +32,6 @@ export default function ProjectsDescription() {
           ))}
         </ul>
       </div>
-    </motion.div>
+    </div>
   );
 }

@@ -1,14 +1,8 @@
-"use client";
-import { motion } from "framer-motion";
 import { FiBookOpen } from "react-icons/fi";
 
 export default function AboutStory() {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.39, duration: 0.6, ease: "easeInOut" }}
-    >
+    <div className="fade-up">
       <h2 className="flex items-center gap-2 font-medium text-xl text-gray-500 dark:text-neutral-400 mb-8">
         <FiBookOpen
           className="h-4 w-4 shrink-0 text-accent-icon"
@@ -31,6 +25,6 @@ export default function AboutStory() {
         naturaleza espacios para retarme, mantener el equilibrio y seguir
         creciendo.
       </p>
-    </motion.div>
+    </div>
   );
 }

@@ -1,5 +1,3 @@
-"use client";
-import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { FaArrowRight, FaGithub } from "react-icons/fa";
@@ -84,12 +82,7 @@ const proyectos: Project[] = [
 
 export default function ProjectsCards() {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.39, duration: 0.6, ease: "easeOut" }}
-      className="mt-12"
-    >
+    <div className="fade-up mt-12">
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {proyectos.map((proyecto) => (
           <article
@@ -179,6 +172,6 @@ export default function ProjectsCards() {
           </article>
         ))}
       </div>
-    </motion.div>
+    </div>
   );
 }

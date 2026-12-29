@@ -1,5 +1,3 @@
-"use client";
-import { motion } from "framer-motion";
 import Image from "next/image";
 import { FiActivity, FiSun, FiUsers } from "react-icons/fi";
 
@@ -32,12 +30,7 @@ const photos = [
 
 export default function AboutPhotos() {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.39, duration: 0.6, ease: "easeInOut" }}
-      className="flex items-center justify-center gap-4 mx-auto py-18"
-    >
+    <div className="fade-up flex items-center justify-center gap-4 mx-auto py-18">
       {photos.map(({ src, alt, phrase, icon: Icon, tilt, className }) => (
         <button
           key={src}
@@ -72,6 +65,6 @@ export default function AboutPhotos() {
           </div>
         </button>
       ))}
-    </motion.div>
+    </div>
   );
 }

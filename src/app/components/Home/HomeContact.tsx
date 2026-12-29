@@ -1,5 +1,3 @@
-"use client";
-import { motion } from "framer-motion";
 import { MdEmail } from "react-icons/md";
 import { FaLinkedin } from "react-icons/fa";
 
@@ -11,7 +9,6 @@ export default function HomeContact() {
       ariaLabel: "Escríbeme por correo",
       label: "Escríbeme",
       icon: MdEmail,
-      delay: 0.39,
       variant: "primary",
     },
     {
@@ -20,7 +17,6 @@ export default function HomeContact() {
       ariaLabel: "LinkedIn",
       label: "LinkedIn",
       icon: FaLinkedin,
-      delay: 0.45,
       variant: "secondary",
     },
   ];
@@ -36,27 +32,20 @@ export default function HomeContact() {
 
   return (
     <div className="mx-auto mt-10 grid w-full max-w-sm grid-cols-1 gap-3 sm:grid-cols-2">
-      {links.map(
-        ({ href, title, ariaLabel, label, icon: Icon, delay, variant }) => (
-          <motion.a
-            key={title}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay, duration: 0.6, ease: "easeInOut" }}
-            href={href}
-            title={title}
-            aria-label={ariaLabel}
-            target={href.startsWith("mailto:") ? undefined : "_blank"}
-            rel={
-              href.startsWith("mailto:") ? undefined : "noopener noreferrer"
-            }
-            className={`${baseClass} ${variants[variant as keyof typeof variants]}`}
-          >
-            <Icon className="text-lg transition-transform duration-200 group-hover:scale-105" />
-            {label}
-          </motion.a>
-        ),
-      )}
+      {links.map(({ href, title, ariaLabel, label, icon: Icon, variant }) => (
+        <a
+          key={title}
+          href={href}
+          title={title}
+          aria-label={ariaLabel}
+          target={href.startsWith("mailto:") ? undefined : "_blank"}
+          rel={href.startsWith("mailto:") ? undefined : "noopener noreferrer"}
+          className={`${baseClass} ${variants[variant as keyof typeof variants]}`}
+        >
+          <Icon className="text-lg transition-transform duration-200 group-hover:scale-105" />
+          {label}
+        </a>
+      ))}
     </div>
   );
 }

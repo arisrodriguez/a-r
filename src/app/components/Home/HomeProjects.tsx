@@ -1,7 +1,5 @@
-"use client";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { FiStar } from "react-icons/fi";
 
 const proyectos = [
@@ -37,13 +35,10 @@ export default function HomeProjects() {
       </h2>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
         {proyectos.map((proyecto, i) => (
-          <motion.div
+          <div
             key={proyecto.title}
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ delay: 0.1 * i, duration: 0.5, ease: "easeOut" }}
-            className="h-full"
+            className="fade-up h-full"
+            style={{ animationDelay: `${i * 100}ms` }}
           >
             <Link href={proyecto.Link} className="group block h-full">
               <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-neutral-200/80 bg-white/80 shadow-sm backdrop-blur-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:border-neutral-300 hover:shadow-lg dark:border-neutral-700/70 dark:bg-neutral-800/70 dark:hover:border-neutral-600">
@@ -74,7 +69,7 @@ export default function HomeProjects() {
                 </div>
               </article>
             </Link>
-          </motion.div>
+          </div>
         ))}
       </div>
     </section>

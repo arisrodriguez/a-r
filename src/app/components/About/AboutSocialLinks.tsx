@@ -1,5 +1,3 @@
-"use client";
-import { motion } from "framer-motion";
 import { FaGithub, FaInstagram, FaLinkedin, FaDiscord } from "react-icons/fa";
 import { FiArrowUpRight, FiLink2 } from "react-icons/fi";
 import { RiTwitterXFill } from "react-icons/ri";
@@ -40,12 +38,7 @@ const links = [
 
 export default function AboutSocialLinks() {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.39, duration: 0.6, ease: "easeInOut" }}
-      className="mt-16"
-    >
+    <div className="fade-up mt-16">
       <h2 className="flex items-center gap-2 font-medium text-xl text-gray-500 dark:text-neutral-400 mb-8">
         <FiLink2
           className="h-4 w-4 shrink-0 text-accent-icon"
@@ -75,6 +68,6 @@ export default function AboutSocialLinks() {
           </a>
         ))}
       </div>
-    </motion.div>
+    </div>
   );
 }
