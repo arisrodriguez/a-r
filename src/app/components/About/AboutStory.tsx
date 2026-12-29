@@ -1,5 +1,6 @@
 "use client";
 import { motion } from "framer-motion";
+import { FiBookOpen } from "react-icons/fi";
 
 export default function AboutStory() {
   return (
@@ -8,8 +9,12 @@ export default function AboutStory() {
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.39, duration: 0.6, ease: "easeInOut" }}
     >
-      <h2 className="font-medium text-xl text-gray-500 dark:text-neutral-400 mb-8">
-        / Mi historia
+      <h2 className="flex items-center gap-2 font-medium text-xl text-gray-500 dark:text-neutral-400 mb-8">
+        <FiBookOpen
+          className="h-4 w-4 shrink-0 text-accent-icon"
+          aria-hidden="true"
+        />
+        Mi historia
       </h2>
       <p className="font-normal text-base text-gray-900 dark:text-gray-100">
         Mi interés por el desarrollo de software surgió de una manera

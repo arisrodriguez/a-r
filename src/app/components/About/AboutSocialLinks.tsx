@@ -1,7 +1,7 @@
 "use client";
 import { motion } from "framer-motion";
 import { FaGithub, FaInstagram, FaLinkedin, FaDiscord } from "react-icons/fa";
-import { FiArrowUpRight } from "react-icons/fi";
+import { FiArrowUpRight, FiLink2 } from "react-icons/fi";
 import { RiTwitterXFill } from "react-icons/ri";
 import { MdEmail } from "react-icons/md";
 
@@ -46,15 +46,19 @@ export default function AboutSocialLinks() {
       transition={{ delay: 0.39, duration: 0.6, ease: "easeInOut" }}
       className="mt-16"
     >
-      <h2 className="font-medium text-xl text-gray-500 dark:text-neutral-400 mb-8">
-        / Conectar
+      <h2 className="flex items-center gap-2 font-medium text-xl text-gray-500 dark:text-neutral-400 mb-8">
+        <FiLink2
+          className="h-4 w-4 shrink-0 text-accent-icon"
+          aria-hidden="true"
+        />
+        Conectar
       </h2>
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
         {links.map(({ href, icon, label }) => (
           <a
             key={label}
             href={href}
-            className="group flex h-14 items-center justify-between rounded-2xl border border-neutral-200/80 bg-white/80 px-4 text-neutral-900 shadow-sm backdrop-blur-sm transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-neutral-300 hover:bg-neutral-100 hover:text-neutral-800 dark:border-neutral-700 dark:bg-neutral-900/70 dark:text-neutral-100 dark:hover:border-neutral-600 dark:hover:bg-neutral-800 dark:hover:text-neutral-50"
+            className="group flex h-14 items-center justify-between rounded-2xl border border-neutral-200/80 bg-white/80 px-4 text-neutral-900 shadow-sm backdrop-blur-sm transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-neutral-300 hover:bg-neutral-200/70 hover:text-neutral-950 dark:border-neutral-700/70 dark:bg-neutral-800/70 dark:text-neutral-100 dark:hover:border-neutral-500 dark:hover:bg-neutral-700/70 dark:hover:text-neutral-50"
             target="_blank"
             rel="noopener noreferrer"
             aria-label={label}
