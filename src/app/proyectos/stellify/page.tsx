@@ -57,7 +57,7 @@ export default function StellifyPage() {
       <div className="my-8 max-w-200 mx-auto">
         <Image
           src="/images/portada-stellify.webp"
-          alt="Banner de MacroFit"
+          alt="Banner de Stellify"
           width={900}
           height={600}
           quality={85}
