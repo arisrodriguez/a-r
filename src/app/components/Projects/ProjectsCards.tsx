@@ -12,8 +12,8 @@ type Project = {
   technologies: TechName[];
   image: string;
   Link: string;
-  LinkGitHub: string;
-  LinkDemo: string;
+  LinkGitHub?: string;
+  LinkDemo?: string;
 };
 
 const proyectos: Project[] = [
@@ -53,6 +53,32 @@ const proyectos: Project[] = [
     LinkGitHub:
       "https://github.com/arisrodriguez/evento-jovenes-santa-rosa-2026",
     LinkDemo: "https://evento-jovenes-santa-rosa-2026.vercel.app/",
+  },
+  {
+    title: "Lecturify",
+    desc: "Organiza tus libros por estado: por leer, leyendo o leídos, con seguimiento de tu progreso de lectura.",
+    technologies: ["Next.js", "JavaScript", "Tailwind CSS"],
+    image: "/images/portada-lecturify.webp",
+    Link: "/proyectos/lecturify",
+  },
+  {
+    title: "Stellify",
+    desc: "Convierte momentos especiales en constelaciones personalizadas según la fecha, la hora y el lugar.",
+    technologies: ["React", "JavaScript", "Tailwind CSS"],
+    image: "/images/portada-stellify.webp",
+    Link: "/proyectos/stellify",
+    LinkGitHub: "https://github.com/arisrodriguez/stellify",
+    LinkDemo: "https://stellify-weld.vercel.app/",
+  },
+  {
+    title: "Conferencias Bahá’ís de Panamá",
+    desc: "Sitio informativo de las Conferencias Bahá'ís Globales realizadas en distintas regiones de Panamá.",
+    technologies: ["React", "JavaScript", "Tailwind CSS"],
+    image: "/images/portada-conferencias.webp",
+    Link: "/proyectos/conferencias",
+    LinkGitHub:
+      "https://github.com/arisrodriguez/global-bahais-conferences-panama",
+    LinkDemo: "https://conferencias-bahai-panama.vercel.app/",
   },
 ];
 
@@ -116,26 +142,30 @@ export default function ProjectsCards() {
                     <FaArrowRight className="text-xs transition-transform duration-300 group-hover:translate-x-1" />
                   </span>
                   <div className="flex items-center gap-2">
-                    <a
-                      href={proyecto.LinkGitHub}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`GitHub de ${proyecto.title}`}
-                      title="Ver código en GitHub"
-                      className="relative z-20 inline-flex h-9 w-9 items-center justify-center rounded-full border border-neutral-200/80 bg-neutral-50 text-neutral-600 transition-all duration-200 ease-out hover:scale-110 hover:border-accent-border hover:bg-accent-soft hover:text-accent-icon dark:border-neutral-700 dark:bg-neutral-800/70 dark:text-neutral-300"
-                    >
-                      <FaGithub className="text-sm" />
-                    </a>
-                    <a
-                      href={proyecto.LinkDemo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Demo de ${proyecto.title}`}
-                      title="Ver demo"
-                      className="relative z-20 inline-flex h-9 w-9 items-center justify-center rounded-full border border-neutral-200/80 bg-neutral-50 text-neutral-600 transition-all duration-200 ease-out hover:scale-110 hover:border-accent-border hover:bg-accent-soft hover:text-accent-icon dark:border-neutral-700 dark:bg-neutral-800/70 dark:text-neutral-300"
-                    >
-                      <BsArrowUpRightSquareFill className="text-sm" />
-                    </a>
+                    {proyecto.LinkGitHub && (
+                      <a
+                        href={proyecto.LinkGitHub}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`GitHub de ${proyecto.title}`}
+                        title="Ver código en GitHub"
+                        className="relative z-20 inline-flex h-9 w-9 items-center justify-center rounded-full border border-neutral-200/80 bg-neutral-50 text-neutral-600 transition-all duration-200 ease-out hover:scale-110 hover:border-accent-border hover:bg-accent-soft hover:text-accent-icon dark:border-neutral-700 dark:bg-neutral-800/70 dark:text-neutral-300"
+                      >
+                        <FaGithub className="text-sm" />
+                      </a>
+                    )}
+                    {proyecto.LinkDemo && (
+                      <a
+                        href={proyecto.LinkDemo}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Demo de ${proyecto.title}`}
+                        title="Ver demo"
+                        className="relative z-20 inline-flex h-9 w-9 items-center justify-center rounded-full border border-neutral-200/80 bg-neutral-50 text-neutral-600 transition-all duration-200 ease-out hover:scale-110 hover:border-accent-border hover:bg-accent-soft hover:text-accent-icon dark:border-neutral-700 dark:bg-neutral-800/70 dark:text-neutral-300"
+                      >
+                        <BsArrowUpRightSquareFill className="text-sm" />
+                      </a>
+                    )}
                   </div>
                 </div>
               </div>
