@@ -67,7 +67,9 @@ export default function Header() {
                 href={item.href}
                 className={`text-base font-normal relative rounded-lg px-3 py-1.5 transition-colors duration-300 ease-in-out
                                 ${
-                                  pathname === item.href
+                                  pathname === item.href ||
+                                  (item.href !== "/" &&
+                                    pathname.startsWith(`${item.href}/`))
                                     ? "bg-gray-100 text-gray-900 dark:bg-neutral-800 dark:text-gray-100"
                                     : "text-gray-600 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white"
                                 }`}
