@@ -87,26 +87,24 @@ export default function LecturifyPage() {
                     Volver atras
                 </Link>
 
-                <a
-                    href="#"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                <button
+                    type="button"
+                    disabled
                     aria-label="Ver en GitHub"
                     className="flex gap-2 items-center px-4 py-2 bg-neutral-900 text-white rounded-lg hover:bg-neutral-800 hover:scale-105 transition-all duration-300 ease-in-out pointer-events-none"
                 >
                     <FaGithub className="text-lg" />
                     Ver en GitHub
-                </a>
-                <a
-                    href="#"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                </button>
+                <button
+                    type="button"
+                    disabled
                     aria-label="Ver en Vercel"
                     className="flex gap-2 items-center px-4 py-2 bg-neutral-900 text-white rounded-lg hover:bg-neutral-800 hover:scale-105 transition-all duration-300 ease-in-out pointer-events-none"
                 >
                     <FiArrowUpRight className="text-xl" />
                     Ver en Vercel
-                </a>
+                </button>
             </div>
         </main>
     );
