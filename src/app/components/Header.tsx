@@ -38,7 +38,7 @@ export default function Header() {
 
   return (
     <header className="w-full md:mt-6 px-4 md:px-6">
-      <nav className="mx-auto flex max-w-175 justify-between items-center gap-3 px-4 py-3 md:px-6">
+      <nav className="mx-auto flex max-w-[840px] justify-between items-center gap-3 px-4 py-3 md:px-6">
         {/* Logo solo visible en desktop */}
         <Link href="/" className="hidden md:block">
           <Image

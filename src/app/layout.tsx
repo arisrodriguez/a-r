@@ -45,7 +45,7 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className={`${geistSans.variable} antialiased  bg-white dark:bg-neutral-900 dark:text-gray-100`}>
+      <body className={`${geistSans.variable} antialiased bg-page dark:text-gray-100`}>
         <Header />
 
         {children}
