@@ -13,6 +13,7 @@ export default function Header() {
 
     const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
     const handleChange = (e: MediaQueryListEvent) => {
+      if (localStorage.getItem("theme")) return;
       document.documentElement.classList.toggle("dark", e.matches);
       document.documentElement.style.colorScheme = e.matches ? "dark" : "light";
     };
