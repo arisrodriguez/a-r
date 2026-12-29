@@ -59,8 +59,10 @@ export default function AboutSocialLinks() {
             key={label}
             href={href}
             className="group flex h-14 items-center justify-between rounded-2xl border border-neutral-200/80 bg-white/80 px-4 text-neutral-900 shadow-sm backdrop-blur-sm transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-neutral-300 hover:bg-neutral-200/70 hover:text-neutral-950 dark:border-neutral-700/70 dark:bg-neutral-800/70 dark:text-neutral-100 dark:hover:border-neutral-500 dark:hover:bg-neutral-700/70 dark:hover:text-neutral-50"
-            target="_blank"
-            rel="noopener noreferrer"
+            target={href.startsWith("mailto:") ? undefined : "_blank"}
+            rel={
+              href.startsWith("mailto:") ? undefined : "noopener noreferrer"
+            }
             aria-label={label}
           >
             <div className="flex items-center gap-3">

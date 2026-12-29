@@ -8,8 +8,7 @@ import AboutExperience from "./AboutExperience";
 
 export default function AboutContent() {
     return (
-        <div
-
+        <main
             className="mx-auto max-w-[840px] px-8 py-3 md:px-6 mt-16"
         >
             <AboutHeader />
@@ -17,6 +16,6 @@ export default function AboutContent() {
             <AboutStory />
             <AboutSocialLinks />
             <AboutExperience />
-        </div>
+        </main>
     );
 }

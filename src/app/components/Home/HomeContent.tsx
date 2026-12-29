@@ -5,7 +5,7 @@ import HomeProjects from "./HomeProjects";
 
 export default function HomeContent() {
   return (
-    <motion.div
+    <motion.main
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: "easeInOut" }}
@@ -13,6 +13,6 @@ export default function HomeContent() {
     >
       <HomeHeader />
       <HomeProjects />
-    </motion.div>
+    </motion.main>
   );
 }

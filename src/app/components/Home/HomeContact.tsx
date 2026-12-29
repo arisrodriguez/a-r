@@ -46,8 +46,10 @@ export default function HomeContact() {
             href={href}
             title={title}
             aria-label={ariaLabel}
-            target="_blank"
-            rel="noopener noreferrer"
+            target={href.startsWith("mailto:") ? undefined : "_blank"}
+            rel={
+              href.startsWith("mailto:") ? undefined : "noopener noreferrer"
+            }
             className={`${baseClass} ${variants[variant as keyof typeof variants]}`}
           >
             <Icon className="text-lg transition-transform duration-200 group-hover:scale-105" />

@@ -6,12 +6,12 @@ import ProjectsCards from './ProjectsCards';
 
 export default function ProjectsContent() {
     return (
-        <div
+        <main
             className="mx-auto max-w-[840px] px-8 py-3 md:px-6 mt-16"
         >
             <ProjectsHeader />
             <ProjectsDescription />
             <ProjectsCards />
-        </div>
+        </main>
     );
 }
