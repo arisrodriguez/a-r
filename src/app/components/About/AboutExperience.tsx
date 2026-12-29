@@ -45,7 +45,6 @@ export default function AboutExperience() {
                   alt={`Logo de ${item.company}`}
                   width={60}
                   height={60}
-                  quality={75}
                   unoptimized
                   className="rounded-full border border-neutral-200 shadow-md dark:border-neutral-700"
                 />
