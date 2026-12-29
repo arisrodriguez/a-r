@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { FiSun, FiMoon } from "react-icons/fi";
+import { getStoredTheme, setStoredTheme } from "../lib/theme";
 
 function subscribeToTheme(onStoreChange: () => void) {
   const observer = new MutationObserver(onStoreChange);
@@ -30,13 +31,13 @@ export default function Header() {
   );
 
   useEffect(() => {
-    const savedTheme = localStorage.getItem("theme");
+    const savedTheme = getStoredTheme();
 
     if (savedTheme) return;
 
     const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
     const handleChange = (e: MediaQueryListEvent) => {
-      if (localStorage.getItem("theme")) return;
+      if (getStoredTheme()) return;
       document.documentElement.classList.toggle("dark", e.matches);
       document.documentElement.style.colorScheme = e.matches ? "dark" : "light";
     };
@@ -49,7 +50,7 @@ export default function Header() {
     const newDarkMode = !document.documentElement.classList.contains("dark");
     document.documentElement.classList.toggle("dark", newDarkMode);
     document.documentElement.style.colorScheme = newDarkMode ? "dark" : "light";
-    localStorage.setItem("theme", newDarkMode ? "dark" : "light");
+    setStoredTheme(newDarkMode ? "dark" : "light");
   };
 
   const pathname = usePathname();

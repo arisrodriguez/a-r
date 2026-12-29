@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Geist } from "next/font/google";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
+import { themeScript } from "./lib/theme";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -20,19 +21,6 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1.0,
 };
-
-const themeScript = `
-(function () {
-  try {
-    var savedTheme = localStorage.getItem("theme");
-    var isDark = savedTheme
-      ? savedTheme === "dark"
-      : window.matchMedia("(prefers-color-scheme: dark)").matches;
-    document.documentElement.classList.toggle("dark", isDark);
-    document.documentElement.style.colorScheme = isDark ? "dark" : "light";
-  } catch (e) {}
-})();
-`;
 
 export default function RootLayout({
   children,
