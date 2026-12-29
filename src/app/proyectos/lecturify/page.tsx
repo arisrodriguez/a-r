@@ -48,8 +48,8 @@ export default function LecturifyPage() {
             </div>
 
             <div className="max-w-[700px] mx-auto text-gray-600 mt-4 space-y-4">
-                <h2 className="text-xl font-semibold  text-neutral-900 dark:text-gray-100">¿Porque hice este proyecto?</h2>
-                <div className="text-neutral-400 space-y-4">
+                <h2 className="text-xl font-semibold  text-neutral-900 dark:text-gray-100">¿Por qué hice este proyecto?</h2>
+                <div className="dark:text-neutral-400 space-y-4">
                     <p>
                         Este proyecto nació con la intención de practicar la integración de APIs externas, especialmente con la Google Books API, y de seguir profundizando en el uso de Next.js como framework principal. También quise fortalecer mis habilidades en la implementación de operaciones CRUD completas y en la construcción de interfaces centradas en la experiencia de usuario.
                     </p>
