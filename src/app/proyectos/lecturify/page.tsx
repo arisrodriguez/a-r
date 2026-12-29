@@ -43,7 +43,6 @@ export default function LecturifyPage() {
                     quality={85}
                     className="w-full h-auto rounded-lg shadow-md"
                     sizes="(max-width: 1024px) 100vw, 800px"
-                    priority
                 />
             </div>
 
