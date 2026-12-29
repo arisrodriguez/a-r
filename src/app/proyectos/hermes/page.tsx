@@ -15,9 +15,9 @@ export const metadata: Metadata = {
 
 export default function HermesPage() {
     return (
-        <main className="max-w-[700px] mx-auto px-8 py-8 mt-16">
-            <h1 className="text-3xl font-bold text-neutral-800 dark:text-gray-100">Hermes App</h1>
-            <div className="space-y-4 mt-4 text-gray-600 dark:text-neutral-400">
+        <main className="max-w-[840px] mx-auto px-8 py-8 mt-16">
+            <h1 className="max-w-[700px] mx-auto text-3xl font-bold text-neutral-800 dark:text-gray-100">Hermes App</h1>
+            <div className="max-w-[700px] mx-auto space-y-4 mt-4 text-gray-600 dark:text-neutral-400">
                 <p className="">
                     Hermes es una aplicación diseñada para llevar tu rendimiento físico al siguiente nivel. Pensada tanto para principiantes como para atletas avanzados, Hermes te ayuda a optimizar tus entrenamientos mediante el cálculo preciso de tus zonas de entrenamiento personalizadas.
                 </p>
@@ -34,20 +34,20 @@ export default function HermesPage() {
                 </p>
             </div>
 
-            <div className="my-6">
+            <div className="my-8 max-w-[800px] mx-auto">
                 <Image
                     src="/images/portada-hermes.webp"
                     alt="Banner de Hermes"
-                    width={636}
-                    height={424}
+                    width={900}
+                    height={600}
                     quality={85}
-                    className="rounded-lg shadow-md"
-                    sizes="(max-width: 768px) 100vw, 636px"
+                    className="w-full h-auto rounded-lg shadow-md"
+                    sizes="(max-width: 1024px) 100vw, 800px"
                     priority
                 />
             </div>
 
-            <div className="text-gray-600 mt-4 space-y-4">
+            <div className="max-w-[700px] mx-auto text-gray-600 mt-4 space-y-4">
                 <h2 className="text-xl font-semibold  text-neutral-900 dark:text-gray-100">¿Cómo nació esta idea?</h2>
                 <div className="dark:text-neutral-400 space-y-4">
                     <p>
@@ -69,8 +69,8 @@ export default function HermesPage() {
             </div>
 
             {/* Footer del proyecto */}
-            <h2 className="text-xl font-semibold text-neutral-900 dark:text-gray-100 mt-6 mb-2">Tecnologías usadas</h2>
-            <ul className="list-disc list-inside text-gray-600 dark:text-neutral-400">
+            <h2 className="max-w-[700px] mx-auto text-xl font-semibold text-neutral-900 dark:text-gray-100 mt-6 mb-2">Tecnologías usadas</h2>
+            <ul className="max-w-[700px] mx-auto list-disc list-inside text-gray-600 dark:text-neutral-400">
                 <li>React – Biblioteca para interfaces basadas en componentes.</li>
                 <li>JavaScript – Lenguaje principal para la lógica del sitio.</li>
                 <li>Tailwind CSS – Framework para diseño rápido y responsive.</li>
@@ -79,7 +79,7 @@ export default function HermesPage() {
             </ul>
 
             {/* Sección de botones */}
-            <div className="flex flex-wrap gap-4 mt-6">
+            <div className="max-w-[700px] mx-auto flex flex-wrap gap-4 mt-6">
                 <Link
                     href="/proyectos"
                     aria-label="Volver a la lista de proyectos"
