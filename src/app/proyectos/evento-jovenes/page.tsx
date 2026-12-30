@@ -16,11 +16,11 @@ export const metadata: Metadata = {
 
 export default function EventoJovenesPage() {
   return (
-    <main className="max-w-[840px] mx-auto px-8 py-8 mt-16">
-      <h1 className="max-w-[700px] mx-auto text-3xl font-bold text-neutral-800 dark:text-gray-100">
+    <main id="main" className="max-w-210 mx-auto px-8 py-8 mt-16">
+      <h1 className="max-w-175 mx-auto text-3xl font-bold text-neutral-800 dark:text-gray-100">
         Encuentro Juvenil 2026
       </h1>
-      <div className="max-w-[700px] mx-auto space-y-4 mt-4 text-gray-600 dark:text-neutral-400">
+      <div className="max-w-175 mx-auto space-y-4 mt-4 text-gray-600 dark:text-neutral-400">
         <p>
           Encuentro Juvenil 2026 es la landing page del evento anual del Grupo
           de Jóvenes de Santa Rosa: un espacio para compartir juegos,

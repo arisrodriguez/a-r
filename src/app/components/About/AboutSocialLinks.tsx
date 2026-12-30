@@ -12,7 +12,7 @@ const links = [
   {
     href: "https://www.linkedin.com/in/aristides-rodriguez-pa/",
     icon: <FaLinkedin className="text-xl" />,
-    label: "Linkedin",
+    label: "LinkedIn",
   },
   {
     href: "https://github.com/arisrodriguez",
@@ -32,7 +32,7 @@ const links = [
   {
     href: "https://x.com/soyizzat",
     icon: <RiTwitterXFill className="text-xl" />,
-    label: "Twitter",
+    label: "X (Twitter)",
   },
 ];
 
@@ -51,7 +51,7 @@ export default function AboutSocialLinks() {
           <a
             key={label}
             href={href}
-            className="group flex h-14 items-center justify-between rounded-2xl border border-neutral-200/80 bg-white/80 px-4 text-neutral-900 shadow-sm backdrop-blur-sm transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-neutral-300 hover:bg-neutral-200/70 hover:text-neutral-950 dark:border-neutral-700/70 dark:bg-neutral-800/70 dark:text-neutral-100 dark:hover:border-neutral-500 dark:hover:bg-neutral-700/70 dark:hover:text-neutral-50"
+            className="group flex h-14 items-center justify-between rounded-2xl border border-neutral-200/80 bg-white/80 px-4 text-neutral-900 shadow-sm backdrop-blur-sm transition-all duration-200 ease-out hover:-translate-y-0.5 hover:border-neutral-300 hover:bg-neutral-200/70 hover:text-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent dark:border-neutral-700/70 dark:bg-neutral-800/70 dark:text-neutral-100 dark:hover:border-neutral-500 dark:hover:bg-neutral-700/70 dark:hover:text-neutral-50"
             target={href.startsWith("mailto:") ? undefined : "_blank"}
             rel={
               href.startsWith("mailto:") ? undefined : "noopener noreferrer"
@@ -59,12 +59,18 @@ export default function AboutSocialLinks() {
             aria-label={label}
           >
             <div className="flex items-center gap-3">
-              <span className="text-neutral-700 transition-colors duration-200 group-hover:text-neutral-900 dark:text-neutral-200 dark:group-hover:text-neutral-50">
+              <span
+                aria-hidden="true"
+                className="text-neutral-700 transition-colors duration-200 group-hover:text-neutral-900 dark:text-neutral-200 dark:group-hover:text-neutral-50"
+              >
                 {icon}
               </span>
               <span className="text-sm font-medium">{label}</span>
             </div>
-            <FiArrowUpRight className="text-lg transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <FiArrowUpRight
+              aria-hidden="true"
+              className="text-lg transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            />
           </a>
         ))}
       </div>

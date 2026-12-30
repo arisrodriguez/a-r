@@ -1,12 +1,12 @@
 export default function AboutHeader() {
-    return (
-        <>
-            <h1 className="font-bold text-neutral-800 dark:text-gray-100 text-3xl">
-                Sobre mí
-            </h1>
-            <p className="font-medium text-base text-gray-500 dark:text-neutral-400">
-                Un poco de mi vida
-            </p>
-        </>
-    );
+  return (
+    <div className="mb-2">
+      <h1 className="text-3xl font-bold tracking-tight text-balance text-neutral-900 sm:text-4xl dark:text-neutral-100">
+        Sobre mí
+      </h1>
+      <p className="font-medium text-base text-gray-500 dark:text-neutral-400">
+        Un poco de mi vida
+      </p>
+    </div>
+  );
 }

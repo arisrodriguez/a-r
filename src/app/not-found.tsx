@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <main className="mx-auto flex min-h-[60vh] max-w-[840px] flex-col items-center justify-center gap-4 px-8 py-8 mt-16 text-center">
+    <main id="main" className="mx-auto flex min-h-[60vh] max-w-210 flex-col items-center justify-center gap-4 px-8 py-8 mt-16 text-center">
       <p className="text-sm font-semibold uppercase tracking-[0.18em] text-accent">
         Error 404
       </p>

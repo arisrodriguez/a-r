@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 export default function StellifyPage() {
   return (
-    <main className="max-w-210 mx-auto px-8 py-8 mt-16">
+    <main id="main" className="max-w-210 mx-auto px-8 py-8 mt-16">
       <h1 className="max-w-175 mx-auto text-3xl font-bold text-neutral-800 dark:text-gray-100">
         Stellify
       </h1>

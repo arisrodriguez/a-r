@@ -30,7 +30,7 @@ export default function AboutExperience() {
         />
         Experiencia
       </h2>
-      <ul className="flex max-w-[560px] flex-col gap-7">
+      <ul className="flex max-w-140 flex-col gap-7">
         {experience.map((item) => (
           <li key={item.id}>
             <a
@@ -49,15 +49,15 @@ export default function AboutExperience() {
                   className="rounded-full border border-neutral-200 shadow-md dark:border-neutral-700"
                 />
                 <div className="flex flex-col gap-px min-w-0">
-                  <p className="text-neutral-900 dark:text-gray-100 text-base transition-colors duration-200 group-hover:text-accent">
+                  <p className="text-neutral-900 dark:text-neutral-100 text-base transition-colors duration-200 group-hover:text-accent">
                     {item.title}
                   </p>
-                  <p className="text-gray-500 dark:text-neutral-400 text-base">
+                  <p className="text-neutral-500 dark:text-neutral-400 text-base">
                     {item.company}
                   </p>
                 </div>
               </div>
-              <span className="flex-shrink-0 whitespace-nowrap pt-0.5 text-right text-sm font-medium tabular-nums text-neutral-500 dark:text-neutral-400">
+              <span className="shrink-0 whitespace-nowrap pt-0.5 text-right text-sm font-medium tabular-nums text-neutral-500 dark:text-neutral-400">
                 {item.period}
               </span>
             </a>

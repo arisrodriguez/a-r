@@ -52,32 +52,6 @@ const proyectos: Project[] = [
       "https://github.com/arisrodriguez/evento-jovenes-santa-rosa-2026",
     LinkDemo: "https://evento-jovenes-santa-rosa-2026.vercel.app/",
   },
-  {
-    title: "Lecturify",
-    desc: "Organiza tus libros por estado: por leer, leyendo o leídos, con seguimiento de tu progreso de lectura.",
-    technologies: ["Next.js", "JavaScript", "Tailwind CSS"],
-    image: "/images/portada-lecturify.webp",
-    Link: "/proyectos/lecturify",
-  },
-  {
-    title: "Stellify",
-    desc: "Convierte momentos especiales en constelaciones personalizadas según la fecha, la hora y el lugar.",
-    technologies: ["React", "JavaScript", "Tailwind CSS"],
-    image: "/images/portada-stellify.webp",
-    Link: "/proyectos/stellify",
-    LinkGitHub: "https://github.com/arisrodriguez/stellify",
-    LinkDemo: "https://stellify-weld.vercel.app/",
-  },
-  {
-    title: "Conferencias Bahá’ís de Panamá",
-    desc: "Sitio informativo de las Conferencias Bahá'ís Globales realizadas en distintas regiones de Panamá.",
-    technologies: ["React", "JavaScript", "Tailwind CSS"],
-    image: "/images/portada-conferencias.webp",
-    Link: "/proyectos/conferencias",
-    LinkGitHub:
-      "https://github.com/arisrodriguez/global-bahais-conferences-panama",
-    LinkDemo: "https://conferencias-bahai-panama.vercel.app/",
-  },
 ];
 
 export default function ProjectsCards() {
@@ -90,7 +64,7 @@ export default function ProjectsCards() {
             className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-neutral-200/80 bg-white/80 shadow-sm backdrop-blur-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:border-neutral-300 hover:shadow-lg dark:border-neutral-700/70 dark:bg-neutral-800/70 dark:hover:border-neutral-600"
           >
             {/* Portada */}
-            <div className="relative aspect-[16/10] overflow-hidden bg-neutral-100 dark:bg-neutral-800">
+            <div className="relative aspect-16/10 overflow-hidden bg-neutral-100 dark:bg-neutral-800">
               <Image
                 src={proyecto.image}
                 alt={`Portada de ${proyecto.title}`}

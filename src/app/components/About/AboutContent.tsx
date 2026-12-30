@@ -6,12 +6,12 @@ import AboutExperience from "./AboutExperience";
 
 export default function AboutContent() {
     return (
-        <main className="mx-auto max-w-[840px] px-8 py-3 md:px-6 mt-16">
+        <main id="main" className="mx-auto max-w-210 px-8 py-3 md:px-6 mt-16">
             <AboutHeader />
             <AboutPhotos />
             <AboutStory />
-            <AboutSocialLinks />
             <AboutExperience />
+            <AboutSocialLinks />
         </main>
     );
 }

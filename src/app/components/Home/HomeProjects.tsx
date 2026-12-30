@@ -42,7 +42,7 @@ export default function HomeProjects() {
           >
             <Link href={proyecto.Link} className="group block h-full">
               <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-neutral-200/80 bg-white/80 shadow-sm backdrop-blur-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:border-neutral-300 hover:shadow-lg dark:border-neutral-700/70 dark:bg-neutral-800/70 dark:hover:border-neutral-600">
-                <div className="relative aspect-[16/10] overflow-hidden bg-neutral-100 dark:bg-neutral-800">
+                <div className="relative aspect-16/10 overflow-hidden bg-neutral-100 dark:bg-neutral-800">
                   <Image
                     src={proyecto.image}
                     alt={`Portada de ${proyecto.title}`}
