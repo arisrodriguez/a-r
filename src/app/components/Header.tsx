@@ -29,6 +29,19 @@ function getServerThemeSnapshot() {
   return false;
 }
 
+function applyTheme(isDark: boolean) {
+  const root = document.documentElement;
+  root.classList.add("theme-switching");
+  root.classList.toggle("dark", isDark);
+  root.style.colorScheme = isDark ? "dark" : "light";
+
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      root.classList.remove("theme-switching");
+    });
+  });
+}
+
 export default function Header() {
   const isDark = useSyncExternalStore(
     subscribeToTheme,
@@ -44,8 +57,7 @@ export default function Header() {
     const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
     const handleChange = (e: MediaQueryListEvent) => {
       if (getStoredTheme()) return;
-      document.documentElement.classList.toggle("dark", e.matches);
-      document.documentElement.style.colorScheme = e.matches ? "dark" : "light";
+      applyTheme(e.matches);
     };
 
     mediaQuery.addEventListener("change", handleChange);
@@ -54,8 +66,7 @@ export default function Header() {
 
   const toggleTheme = () => {
     const newDarkMode = !document.documentElement.classList.contains("dark");
-    document.documentElement.classList.toggle("dark", newDarkMode);
-    document.documentElement.style.colorScheme = newDarkMode ? "dark" : "light";
+    applyTheme(newDarkMode);
     setStoredTheme(newDarkMode ? "dark" : "light");
   };
 
